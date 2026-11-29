@@ -1,6 +1,6 @@
 # 索引 · 拍摄格式码率资料库
 
-本仓库是给 AI 索引的**公开拍摄格式 / 码率 / 数据量资料库**。**当前版本 v20 · 2026-11-17**。详见 [README.md](README.md)（含使用说明与客户回复口径）。
+本仓库是给 AI 索引的**公开拍摄格式 / 码率 / 数据量资料库**。**当前版本 v21 · 2026-11-29**。详见 [README.md](README.md)（含使用说明与客户回复口径）。
 
 ## 访问方式
 - **规则文本首选（短缓存，改完 5 分钟生效）**：`https://ghproxy.net/https://raw.githubusercontent.com/1120575848-commits/camera-specs-db/main/<文件名>`
