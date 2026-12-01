@@ -377,8 +377,8 @@ def check_v20(rep, texts):
     if "f 叉 3" not in texts["AI_PACK.md"]:
         rep.h("[v16] AI_PACK 缺 FX3 完整示范")
     qa = read("regression_qa.md")
-    if "v22 · 57 条" not in qa:
-        rep.h("[v22] regression_qa.md 标题不是「v22 · 57 条」")
+    if "v23 · 58 条" not in qa:
+        rep.h("[v23] regression_qa.md 标题不是「v23 · 58 条」")
     for k in ["为什么不推荐 1 TB", "表格下方那段照常给客户", "8 TB 固态",
               "硬盘采购的账面上就是节省", "到货时间需要咨询确认"]:
         if k not in qa:
@@ -451,7 +451,7 @@ def check_v20(rep, texts):
             rep.h(f"[v19] index.md 没有列出 {fn}")
     flow = read("FLOW.md") if os.path.exists(os.path.join(BASE, "FLOW.md")) else ""
     for k in ["六个槽位", "决策表", "四条铁律", "单价<br>（以实时报价为准）",
-              "双备份总价", "零渠道", "v22"]:
+              "双备份总价", "零渠道", "v23"]:
         if k not in flow:
             rep.h(f"[v19] FLOW.md 缺关键内容「{k}」")
     roll = read("ROLLBACK.md") if os.path.exists(os.path.join(BASE, "ROLLBACK.md")) else ""
@@ -488,7 +488,7 @@ def check_v20(rep, texts):
 
 
 
-def check_v22_expr(rep, texts):
+def check_v23_expr(rep, texts):
     """v22 表后小结 + 表外正文修复专项：每张表后必给人话小结 / 表外正文成对输出 / 固定句一轮一次 / 内部元词禁外泄 / 九条入口。"""
     rule_files = ["README.md", "AI_INSTRUCTIONS.md", "AI_PACK.md", "hdd_prices.md"]
     # 1. 四份规则 + START_HERE 都要有「每张表后必给人话小结」与「成对输出」，且清掉压制措辞
@@ -496,50 +496,52 @@ def check_v22_expr(rep, texts):
         t = texts.get(fn) or read(fn)
         # v22 核心：每张表后必给一句通俗小结（无条件）
         if not any(k in t for k in ["数据量小结", "人话小结", "通俗小结"]):
-            rep.h(f"[v22] {fn} 缺「每张表后必给一句通俗小结」定位")
+            rep.h(f"[v23] {fn} 缺「每张表后必给一句通俗小结」定位")
+        if not any(k in t for k in ["单份先行", "单份素材"]):
+            rep.h(f"[v23] {fn} 缺「单份先行」定位（先报单份素材、再说备份组数）")
         # v22：成对输出 / 缺一即错
         for k in ["成对输出", "缺一即错"]:
             if k not in t:
-                rep.h(f"[v22] {fn} 缺表达基线「{k}」")
+                rep.h(f"[v23] {fn} 缺表达基线「{k}」")
         # 压制表外正文的旧措辞必须清零
         for bad in ["按需补", "别堆砌", "一次塞太多", "客户没问的一律不给",
                     "表外话术照常给", "表外补充说明照常给"]:
             if bad in t:
-                rep.h(f"[v22] {fn} 仍残留压制表外正文的旧措辞「{bad}」")
+                rep.h(f"[v23] {fn} 仍残留压制表外正文的旧措辞「{bad}」")
         for k in ["固定收尾句一轮只出一次", "内部规则词永不对客说"]:
             if k not in t:
-                rep.h(f"[v22] {fn} 缺表达基线「{k}」")
+                rep.h(f"[v23] {fn} 缺表达基线「{k}」")
         if "零渠道 / 不报 DIT" not in t and "不报 DIT / 不外露判断逻辑" not in t:
-            rep.h(f"[v22] {fn} 缺内部元词清单（零渠道 / 不报 DIT / 不外露判断逻辑）")
+            rep.h(f"[v23] {fn} 缺内部元词清单（零渠道 / 不报 DIT / 不外露判断逻辑）")
     # 2. START_HERE 必须是九条硬规则入口、v22，且 FLOW 降级
     sh = texts.get("START_HERE.md", "")
-    for k in ["九条硬规则", "版本 v22", "不是唯一真源", "可选速查页"]:
+    for k in ["九条硬规则", "版本 v23", "不是唯一真源", "可选速查页"]:
         if k not in sh:
-            rep.h(f"[v22] START_HERE.md 缺「{k}」（入口应为九条硬规则）")
+            rep.h(f"[v23] START_HERE.md 缺「{k}」（入口应为九条硬规则）")
     if "## 1. 六槽位" in sh or "### 六槽位主线" in sh:
-        rep.h("[v22] START_HERE.md 仍把六槽位当主线")
+        rep.h("[v23] START_HERE.md 仍把六槽位当主线")
     # 3. FLOW 必须自称可选速查、且有小结 + 成对输出铁律
     flow = read("FLOW.md") if os.path.exists(os.path.join(BASE, "FLOW.md")) else ""
-    for k in ["可选速查页", "不是唯一真源", "v22", "成对输出"]:
+    for k in ["可选速查页", "不是唯一真源", "v23", "成对输出"]:
         if k not in flow:
-            rep.h(f"[v22] FLOW.md 缺降级说明或成对输出铁律「{k}」")
+            rep.h(f"[v23] FLOW.md 缺降级说明或成对输出铁律「{k}」")
     if "小结" not in flow:
-        rep.h("[v22] FLOW.md 铁律缺「每张表后必给小结」")
+        rep.h("[v23] FLOW.md 铁律缺「每张表后必给小结」")
     if "唯一导航真源" in flow.split("\n---\n")[-1]:
-        rep.h("[v22] FLOW.md 正文仍残留「唯一导航真源」")
+        rep.h("[v23] FLOW.md 正文仍残留「唯一导航真源」")
     # 4. 回归集 51-57
     qa = read("regression_qa.md")
-    for k in ["| 51 |", "| 52 |", "| 53 |", "| 54 |", "| 55 |", "| 56 |", "| 57 |",
-              "固定句一轮一次", "内部元词不外泄", "成对输出", "通俗小结"]:
+    for k in ["| 51 |", "| 52 |", "| 53 |", "| 54 |", "| 55 |", "| 56 |", "| 57 |", "| 58 |",
+              "固定句一轮一次", "内部元词不外泄", "成对输出", "通俗小结", "单份先行"]:
         if k not in qa:
-            rep.h(f"[v22] 回归集缺第 51-57 条修复场景「{k}」")
+            rep.h(f"[v23] 回归集缺第 51-57 条修复场景「{k}」")
     # 5. 内部元词不许出现在对客示范区正文
     demo = texts["README.md"].split("### ✅ 正确示范 0", 1)[-1].split("### ❌ 错误示范", 1)[0]
     demo = "\n".join(l for l in demo.splitlines() if not l.lstrip().startswith("> 要点"))
     for bad in ["零渠道", "不报 DIT", "不外露判断逻辑", "按规则不写", "六槽位", "决策表"]:
         if bad in demo:
-            rep.h(f"[v22] README 对客示范区正文出现内部元词「{bad}」")
-    print("  ✓ v22 表达基线：每表必给人话小结 / 表外正文成对输出 / 固定句一轮一次 / 内部元词禁外泄")
+            rep.h(f"[v23] README 对客示范区正文出现内部元词「{bad}」")
+    print("  ✓ v23 表达基线：单份先行 / 每表必给人话小结 / 表外正文成对输出 / 固定句一轮一次 / 内部元词禁外泄")
 
 
 def main():
@@ -574,8 +576,8 @@ def main():
     check_links_and_nav(rep, texts)
     print("== 9. v20 口径 ==")
     check_v20(rep, texts)
-    print("== 10. v22 表达基线 ==")
-    check_v22_expr(rep, texts)
+    print("== 10. v23 表达基线 ==")
+    check_v23_expr(rep, texts)
 
     print("\n================= 门禁摘要 =================")
     for m in rep.hard:
